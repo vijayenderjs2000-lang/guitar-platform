@@ -81,7 +81,7 @@ export default function LessonDetail({ lesson, navigate, user }) {
       .from("user_progress")
       .select("id")
       .eq("user_id", user.id)
-      .eq("lesson_id", Number(lesson.id))
+      .eq("lesson_id", lesson.id)
       .maybeSingle()
       .then(({ data }) => setCompleted(!!data));
   }, [user, lesson]);
@@ -93,7 +93,7 @@ export default function LessonDetail({ lesson, navigate, user }) {
       await supabase.from("user_progress")
         .delete()
         .eq("user_id", user.id)
-        .eq("lesson_id", Number(lesson.id));
+        .eq("lesson_id", lesson.id);
       setCompleted(false);
     } else {
       await supabase.from("user_progress")
@@ -158,13 +158,15 @@ export default function LessonDetail({ lesson, navigate, user }) {
           )}
           {tab === "tabs" && (
             <div className="font-mono text-sm bg-white/3 rounded-xl p-5 border border-white/10">
-              <pre className="text-green-400 text-xs overflow-x-auto">{`e |---0---0---0---0---|
-B |---0---0---1---1---|
-G |---0---0---0---0---|
-D |---2---2---2---2---|
-A |---2---2---3---3---|
-E |---0---0---0---0---|
-      Em      C`}</pre>
+              <pre className="text-green-400 text-xs overflow-x-auto">{[
+              "e |---0---0---0---0---|",
+              "B |---0---0---1---1---|",
+              "G |---0---0---0---0---|",
+              "D |---2---2---2---2---|",
+              "A |---2---2---3---3---|",
+              "E |---0---0---0---0---|",
+              "      Em      C"
+            ].join("\n")}</pre>
             </div>
           )}
           {tab === "chords" && (
